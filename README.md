@@ -62,7 +62,7 @@ The repository is public at <https://github.com/mmdhosseinn0/formulab-ai>. The `
 
 ## Live deployment
 
-The app is deployed on Streamlit Community Cloud at <https://formulab-ai-6kubktedcjuasbseesdenq.streamlit.app> from this repository (`main`, `app.py`). `runtime.txt` pins the host's Python to 3.12, because the host's default interpreter has no prebuilt `pyarrow` wheel. The hosted instance keeps its SQLite database in temporary storage, so records may disappear when it reboots, and it has no user accounts, so do not enter confidential data. The FreeMilk preview upload of this project failed at the network layer repeatedly, so the hosted link comes from Streamlit Community Cloud instead.
+The app is deployed on Streamlit Community Cloud at <https://formulab-ai-6kubktedcjuasbseesdenq.streamlit.app> from this repository (`main`, `app.py`), and its dashboard was opened there after the Python version was changed from the host's default 3.14 to 3.12. Python 3.12 is needed because the host's default interpreter has no prebuilt `pyarrow` wheel; `runtime.txt` records the same interpreter for hosts that read it, and the app's own setting in Streamlit Community Cloud is what took effect. The hosted instance keeps its SQLite database in temporary storage, so records may disappear when it reboots, and it has no user accounts, so do not enter confidential data. The FreeMilk preview upload of this project failed at the network layer repeatedly, so the hosted link comes from Streamlit Community Cloud instead.
 
 ## From Epoxy Resin Formulation Optimization to AI-Driven Food Formulation
 
