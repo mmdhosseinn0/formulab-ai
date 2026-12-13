@@ -1,4 +1,7 @@
 .DS_Store
-xcuserdata/
-build/
-DerivedData/
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.streamlit/secrets.toml
+data/*.sqlite3*
