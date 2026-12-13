@@ -58,7 +58,11 @@ Open `http://localhost:8080`. The Docker build gates the runtime image on passin
 
 ## Automated verification on GitHub
 
-The included `.github/workflows/tests.yml` runs the Python 3.11 test suite on pushes, pull requests, or manual dispatch once the repository is hosted on GitHub. A workflow file alone is not evidence of a passing run. Publishing to GitHub requires a user-requested repository creation or push. The private preview currently cannot be built until the upload service permits the files; a 403 at upload is not a test result.
+The repository is hosted privately at <https://github.com/mmdhosseinn0/formulab-ai>. The `.github/workflows/tests.yml` workflow runs the Python 3.11 test suite on pushes, pull requests, or manual dispatch. The suite passed on commit `86d651f` (job 151156109994); later commits need their own passing run before they can be described as verified. A workflow file alone is not evidence of a passing run.
+
+## Deploying from GitHub
+
+The repository root holds `app.py`, `requirements.txt` and a `Dockerfile`. A Streamlit host can serve it from the repository with `app.py` as the main file; the Dockerfile builds the same application for a container host and refuses to build an image unless the test suite passes. The FreeMilk preview upload of this project failed at the network layer repeatedly, so the hosted link is not available from there. Either deployment keeps its SQLite file in temporary storage unless a persistent volume is mounted, and neither adds user accounts.
 
 ## From Epoxy Resin Formulation Optimization to AI-Driven Food Formulation
 
