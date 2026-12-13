@@ -58,11 +58,11 @@ Open `http://localhost:8080`. The Docker build gates the runtime image on passin
 
 ## Automated verification on GitHub
 
-The repository is hosted privately at <https://github.com/mmdhosseinn0/formulab-ai>. The `.github/workflows/tests.yml` workflow runs the Python 3.11 test suite on pushes, pull requests, or manual dispatch. The suite passed on commit `86d651f` (job 151156109994); later commits need their own passing run before they can be described as verified. A workflow file alone is not evidence of a passing run.
+The repository is public at <https://github.com/mmdhosseinn0/formulab-ai>. The `.github/workflows/tests.yml` workflow runs the Python 3.11 test suite on pushes, pull requests, or manual dispatch. The suite passed on commit `86d651f` (job 151156109994) and `1571cf0` (job 151163717319); later commits need their own passing run before they can be described as verified. A workflow file alone is not evidence of a passing run.
 
-## Deploying from GitHub
+## Live deployment
 
-The repository root holds `app.py`, `requirements.txt` and a `Dockerfile`. A Streamlit host can serve it from the repository with `app.py` as the main file; the Dockerfile builds the same application for a container host and refuses to build an image unless the test suite passes. The FreeMilk preview upload of this project failed at the network layer repeatedly, so the hosted link is not available from there. Either deployment keeps its SQLite file in temporary storage unless a persistent volume is mounted, and neither adds user accounts.
+The app is deployed on Streamlit Community Cloud at <https://formulab-ai-6kubktedcjuasbseesdenq.streamlit.app> from this repository (`main`, `app.py`). `runtime.txt` pins the host's Python to 3.12, because the host's default interpreter has no prebuilt `pyarrow` wheel. The hosted instance keeps its SQLite database in temporary storage, so records may disappear when it reboots, and it has no user accounts, so do not enter confidential data. The FreeMilk preview upload of this project failed at the network layer repeatedly, so the hosted link comes from Streamlit Community Cloud instead.
 
 ## From Epoxy Resin Formulation Optimization to AI-Driven Food Formulation
 
